@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: garden-planner
+    runtime: java
+    buildCommand: mvn clean install -DskipTests
+    startCommand: java -jar target/smart-garden-planner-1.0.0.jar
+    envVars:
+      - key: JAVA_VERSION
+        value: 21
+      - key: MAVEN_VERSION
+        value: 3.9
+      - key: SERVER_PORT
+        value: 8080
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+    plan: free
+    healthCheckPath: /

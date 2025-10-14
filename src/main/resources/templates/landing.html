@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Garden Planner</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span>🌱</span>
+                <span>Smart Garden Planner</span>
+            </div>
+            <div class="navbar-user">
+                <span class="user-welcome">Welcome back, <span id="userName">Gardener</span>!</span>
+                <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <!-- Landing Header -->
+        <div class="landing-header">
+            <h1>Hello, Gardener! 🌱</h1>
+            <p>Let's plan your perfect garden today</p>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="action-cards">
+            <a href="/dashboard" class="action-card">
+                <div class="action-icon" style="color: #4CAF50;">🌿</div>
+                <h3>Plan a New Garden</h3>
+                <p>Calculate layout for a new garden space</p>
+            </a>
+
+            <a href="#" class="action-card" onclick="viewPastLayouts(event)">
+                <div class="action-icon" style="color: #81C784;">📂</div>
+                <h3>View Past Layouts</h3>
+                <p>Access your saved garden plans</p>
+            </a>
+
+            <a href="/chat" class="action-card">
+                <div class="action-icon" style="color: #FF9800;">💬</div>
+                <h3>Community Chat</h3>
+                <p>Chat with fellow gardeners in real-time</p>
+            </a>
+        </div>
+
+        <!-- Expert Chat Section -->
+        <div style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
+            <div class="chat-panel">
+                <div class="chat-header">
+                    <h3>💬 Expert Chat</h3>
+                    <p style="margin: 0; color: #666; font-size: 0.9rem;">Get personalized gardening advice</p>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message">
+                        <div class="message-bot">
+                            Hello! I'm your gardening assistant. Ask me anything about plant spacing, soil preparation, or garden maintenance!
+                            <div class="message-time">09:30 PM</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ask about gardening...">
+                    <button class="btn-send" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/landing.js"></script>
+</body>
+</html>

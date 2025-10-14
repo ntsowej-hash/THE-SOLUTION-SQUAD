@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Planner - Smart Garden Planner</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span>🌱</span>
+                <span>Smart Garden Planner</span>
+            </div>
+            <div class="navbar-user">
+                <span class="user-welcome">Welcome back, <span id="userName">Gardener</span>!</span>
+                <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <!-- Dashboard Header -->
+        <div class="landing-header">
+            <h1>Hello, Gardener! 🌱</h1>
+            <p>Let's plan your perfect garden today</p>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="action-cards" style="margin-bottom: 20px;">
+            <a href="/dashboard" class="action-card">
+                <div class="action-icon" style="color: #4CAF50;">🌿</div>
+                <h3>Plan a New Garden</h3>
+                <p>Calculate layout for a new garden space</p>
+            </a>
+
+            <a href="#" class="action-card" onclick="viewPastLayouts(event)">
+                <div class="action-icon" style="color: #81C784;">📂</div>
+                <h3>View Past Layouts</h3>
+                <p>Access your saved garden plans</p>
+            </a>
+
+            <a href="/chat" class="action-card">
+                <div class="action-icon" style="color: #FF9800;">💬</div>
+                <h3>Community Chat</h3>
+                <p>Chat with fellow gardeners in real-time</p>
+            </a>
+
+            <a href="#chatSection" class="action-card">
+                <div class="action-icon" style="color: #66BB6A;">🤖</div>
+                <h3>AI Assistant</h3>
+                <p>Get instant gardening advice</p>
+            </a>
+        </div>
+
+        <!-- Main Calculator Section -->
+        <div class="calculator-section">
+            <!-- Calculator Card -->
+            <div>
+                <div class="calculator-card">
+                    <h2>📐 Garden Layout Calculator</h2>
+                    <p>Enter your garden dimensions and select a plant to calculate the optimal layout</p>
+                    
+                    <div id="alertContainer"></div>
+                    
+                    <form id="calculatorForm">
+                        <div class="input-row">
+                            <div class="form-group">
+                                <label for="length">Length (meters)</label>
+                                <input type="number" id="length" name="length" placeholder="e.g., 10" step="0.1" min="0.1" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="width">Width (meters)</label>
+                                <input type="number" id="width" name="width" placeholder="e.g., 5" step="0.1" min="0.1" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="plantType">Plant Type</label>
+                            <select id="plantType" name="plantType" required style="width: 100%; padding: 14px 18px; border: 2px solid #E0E0E0; border-radius: 10px; font-size: 1rem; font-family: inherit;">
+                                <option value="">Select a plant</option>
+                                <option value="spinach">🌱 Spinach</option>
+                                <option value="carrot">🥕 Carrot</option>
+                                <option value="cabbage">🥬 Cabbage</option>
+                                <option value="tomato">🍅 Tomato</option>
+                                <option value="onion">🧅 Onion</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Calculate Layout</button>
+                    </form>
+                    
+                    <!-- Results Card -->
+                    <div id="resultsCard" class="results-card hidden">
+                        <h3>🌿 Garden Layout Plan</h3>
+                        <div class="result-item">
+                            <span class="result-label">Plant:</span>
+                            <span class="result-value" id="resultPlant">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Rows:</span>
+                            <span class="result-value" id="resultRows">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Columns:</span>
+                            <span class="result-value" id="resultColumns">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Total Plants:</span>
+                            <span class="result-value" id="resultTotal">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Row Spacing:</span>
+                            <span class="result-value" id="resultRowSpacing">-</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Column Spacing:</span>
+                            <span class="result-value" id="resultColSpacing">-</span>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; margin-top: 15px;" onclick="downloadPDF()">📄 Download as PDF</button>
+                    </div>
+                </div>
+
+                <!-- Recommendations Card -->
+                <div id="recommendationsCard" class="recommendations-card hidden">
+                    <h3>💡 Expert Recommendations</h3>
+                    <div id="recommendationsList"></div>
+                </div>
+
+                <!-- Visualization Card -->
+                <div class="visualization-card">
+                    <h3>🌿 Garden Visualization</h3>
+                    <p>Your garden layout will appear here once calculated</p>
+                    
+                    <div id="visualizationContainer">
+                        <div class="empty-state">
+                            <p style="font-size: 3rem; margin-bottom: 10px;">🌱</p>
+                            <p>Calculate a layout to see the visualization</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Panel -->
+            <div class="chat-panel" id="chatSection">
+                <div class="chat-header">
+                    <h3>💬 Expert Chat</h3>
+                    <p style="margin: 0; color: #666; font-size: 0.9rem;">Get personalized gardening advice</p>
+                </div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message">
+                        <div class="message-bot">
+                            Hello! I'm your gardening assistant. Ask me anything about plant spacing, soil preparation, or garden maintenance!
+                            <div class="message-time">09:30 PM</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Ask about gardening..." onkeypress="handleChatKeyPress(event)">
+                    <button class="btn-send" onclick="sendMessage()">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

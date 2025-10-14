@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Chat - Smart Garden Planner</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/chat-room.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <span>🌱</span>
+                <span>Smart Garden Planner - Community Chat</span>
+            </div>
+            <div class="navbar-user">
+                <a href="/dashboard" class="btn-back">← Back to Dashboard</a>
+                <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+            </div>
+        </nav>
+
+        <!-- Chat Container -->
+        <div class="chat-room-container">
+            <!-- Username Form (shown initially) -->
+            <div id="username-page" class="username-page">
+                <div class="username-card">
+                    <div class="chat-icon">💬</div>
+                    <h2>Join Community Chat</h2>
+                    <p>Connect with fellow gardeners and share tips!</p>
+                    
+                    <form id="usernameForm">
+                        <div class="form-group">
+                            <label for="name">Enter your name</label>
+                            <input type="text" id="name" placeholder="Your name" required autocomplete="off">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Join Chat 🌿</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Chat Room (hidden initially) -->
+            <div id="chat-page" class="chat-page hidden">
+                <div class="chat-container">
+                    <!-- Chat Header -->
+                    <div class="chat-room-header">
+                        <div class="chat-room-info">
+                            <h3>🌱 Gardeners Community</h3>
+                            <p class="online-status">
+                                <span class="status-dot"></span>
+                                <span id="online-users">Connected</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="message-area" id="messageArea">
+                        <div class="welcome-message">
+                            <div class="welcome-icon">🌻</div>
+                            <h3>Welcome to the Gardeners Community!</h3>
+                            <p>Share your gardening experiences, ask questions, and learn from fellow gardeners.</p>
+                        </div>
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="message-input-container">
+                        <form id="messageForm" class="message-form">
+                            <input type="text" 
+                                   id="message" 
+                                   placeholder="Type your message..." 
+                                   autocomplete="off" 
+                                   required>
+                            <button type="submit" class="btn-send-message">
+                                <span>Send</span>
+                                <span class="send-icon">➤</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Online Users Sidebar -->
+                <div class="users-sidebar">
+                    <div class="sidebar-header">
+                        <h4>👥 Active Gardeners</h4>
+                    </div>
+                    <div class="users-list" id="usersList">
+                        <div class="user-item">
+                            <span class="user-status"></span>
+                            <span class="user-name" id="currentUserName"></span>
+                            <span class="user-badge">You</span>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-tips">
+                        <h5>💡 Chat Tips</h5>
+                        <ul>
+                            <li>Be respectful and friendly</li>
+                            <li>Share your gardening experiences</li>
+                            <li>Ask questions and help others</li>
+                            <li>Stay on topic about gardening</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WebSocket Libraries -->
+    <script src="/webjars/sockjs-client/1.5.1/sockjs.min.js"></script>
+    <script src="/webjars/stomp-websocket/2.3.4/stomp.min.js"></script>
+    <script src="/js/chat-room.js"></script>
+</body>
+</html>
